@@ -1,0 +1,210 @@
+{
+  "app": {
+    "name": "Persönlicher Reiseführer",
+    "tagline": "Dein Reisebegleiter"
+  },
+  "nav": {
+    "dashboard": "Übersicht",
+    "itineraries": "Reisepläne",
+    "customers": "Kunden",
+    "guides": "Reiseleiter",
+    "settings": "Einstellungen"
+  },
+  "topbar": {
+    "search": "Reisen, Orte oder Gäste suchen…",
+    "language": "Sprache",
+    "theme": {
+      "light": "Heller Modus",
+      "dark": "Dunkler Modus"
+    },
+    "profile": "Profil"
+  },
+  "landing": {
+    "nav": {
+      "label": "Hauptnavigation",
+      "home": "Start",
+      "trips": "Reisen",
+      "about": "Über uns"
+    },
+    "eyebrow": "Private Reisen von einem Guide",
+    "title": "Persönliche Reisepläne mit echter Begleitung",
+    "subtitle": "Entdecke kuratierte private Reisen eines unabhängigen Guides. Jeder Reiseplan ist für kleine Gruppen und Gäste gedacht, die klare Routen, lokalen Kontext und einen Tagesplan möchten.",
+    "actions": {
+      "viewTrips": "Verfügbare Reisen ansehen",
+      "meetGuide": "Guide kennenlernen"
+    },
+    "guide": {
+      "eyebrow": "Dein persönlicher Guide",
+      "title": "Ein Guide, eine fokussierte Auswahl an Reisen",
+      "body": "Diese Seite zeigt die verfügbaren privaten Reisepläne eines einzelnen Guides. Durchsuche die Reisen, öffne die Routendetails und bekomme ein Gefühl für jede Reise, bevor du dich entscheidest."
+    },
+    "stats": {
+      "trips": {
+        "value": "4",
+        "label": "Verfügbare Reisen"
+      },
+      "languages": {
+        "value": "3",
+        "label": "Sprachen"
+      },
+      "style": {
+        "value": "Privat",
+        "label": "Guide-Stil"
+      }
+    },
+    "trips": {
+      "eyebrow": "Ausgewählte Reisen",
+      "title": "Beginne mit einer Route, die bereits Rhythmus hat",
+      "all": "Alle Reisen ansehen"
+    }
+  },
+  "about": {
+    "eyebrow": "Über den Guide",
+    "title": "Reiseplanung mit dem Blick eines einzelnen Guides",
+    "subtitle": "Personal Guide dreht sich um einen unabhängigen Guide, der private Reisen mit klaren Routen, gutem Tempo und lokalem Kontext gestaltet.",
+    "contact": "Guide kontaktieren",
+    "story": {
+      "eyebrow": "So funktioniert es",
+      "title": "Kleine Reisen, aufmerksam vorbereitet",
+      "p1": "Jeder Reiseplan beginnt als Route, die der Guide gern mit einem Gast erleben würde: nicht gehetzt, nicht beliebig und immer klar im nächsten Schritt.",
+      "p2": "Die verfügbaren Reisen werden hier gezeigt, damit Gäste vorab stöbern, den Rhythmus jeder Reise verstehen und bei Bedarf die vollständige Tagesansicht öffnen können."
+    },
+    "values": {
+      "eyebrow": "Guide-Stil",
+      "title": "Was die Erfahrung persönlich macht",
+      "local": {
+        "title": "Lokaler Kontext",
+        "body": "Stopps werden nach Bedeutung, Timing und ihrem Platz in der Geschichte des Ortes ausgewählt."
+      },
+      "pace": {
+        "title": "Angenehmes Tempo",
+        "body": "Die Routen lassen Raum zum Ankommen, Umschauen, Fragenstellen und Genießen."
+      },
+      "clear": {
+        "title": "Klare Kommunikation",
+        "body": "Gäste können Routen, Karten, Zeiten und Hinweise ansehen, bevor die Reise beginnt."
+      }
+    },
+    "cta": {
+      "eyebrow": "Verfügbare Reisen",
+      "title": "Durchsuche die aktuellen privaten Reisepläne des Guides",
+      "body": "Öffne eine Reise, um die Detailseite zu sehen und den Aufbau der Route zu erkunden."
+    }
+  },
+  "itinerary": {
+    "title": "Andalusische Entdeckung — 5 Tage",
+    "subtitle": "Eine kuratierte Reise durch Südspanien",
+    "client": "Gast",
+    "guide": "Hauptreiseleiter",
+    "duration": "Dauer",
+    "days": "{{count}} Tage",
+    "viewMode": "Ansicht",
+    "modes": {
+      "normal": "Normal",
+      "timeline": "Klassische Zeitleiste",
+      "road": "Roadtrip-Ansicht",
+      "customer": "Kundenvorschau",
+      "guide": "Interne Reiseleiter-Ansicht"
+    },
+    "labels": {
+      "day": "Tag",
+      "time": "Uhrzeit",
+      "type": "Typ",
+      "location": "Ort",
+      "description": "Beschreibung",
+      "notes": "Interne Notizen",
+      "scrollToExplore": "Scrolle, um die Reise zu erkunden"
+    },
+    "sign": {
+      "dayStart": "Tag {{day}} · Start",
+      "dayEnd": "Tag {{day}} · Ende",
+      "journeyStart": "Reisebeginn",
+      "journeyEnd": "Reise beendet",
+      "nextUp": "Als Nächstes",
+      "milesAhead": "Noch {{count}} Stopps"
+    },
+    "types": {
+      "place": "Ort",
+      "hotel": "Hotel",
+      "restaurant": "Restaurant",
+      "transport": "Transport",
+      "activity": "Aktivität",
+      "note": "Hinweis"
+    }
+  },
+  "itineraries": {
+    "available": {
+      "eyebrow": "Verfügbare Reisepläne",
+      "title": "Wähle deinen Reiseplan",
+      "subtitle": "Öffne eine Reise, um Route, Stopps, Karten und Hinweise Tag für Tag zu sehen.",
+      "open": "Reiseplan ansehen",
+      "back": "Zurück zu Reiseplänen",
+      "stops": "Stopps",
+      "status": {
+        "ready": "Bereit zur Ansicht"
+      },
+      "cards": {
+        "andalusia": {
+          "destination": "Südspanien"
+        },
+        "levant": {
+          "title": "Levantinische Kulturrreise — 4 Tage",
+          "subtitle": "Historische Orte, Food-Märkte, Wüstenlicht und ruhige Abende am Wasser.",
+          "destination": "Jordanien & Levante"
+        },
+        "tuscany": {
+          "title": "Toskanische Landschaft — 6 Tage",
+          "subtitle": "Weinberge, Hügelstädte, Kochkurse und entspannte Panoramafahrten.",
+          "destination": "Mittelitalien"
+        },
+        "japan": {
+          "title": "Japans Goldene Route — 7 Tage",
+          "subtitle": "Eine ausgewogene Reise durch Tempel, Züge, Gärten und Stadtnächte.",
+          "destination": "Tokio, Kyoto & Osaka"
+        }
+      }
+    }
+  },
+  "days": {
+    "1": { "title": "Ankunft in Málaga", "subtitle": "Willkommen an der Küste" },
+    "2": { "title": "Granada & die Alhambra", "subtitle": "Maurisches Juwel" },
+    "3": { "title": "Córdobas Altstadt", "subtitle": "Patios und Geschichte" },
+    "4": { "title": "Flamenco-Nacht in Sevilla", "subtitle": "Seele Andalusiens" },
+    "5": { "title": "Abschied in Cádiz", "subtitle": "Atlantische Horizonte" }
+  },
+  "stops": {
+    "d1s1": { "title": "Abholung am Flughafen Málaga", "location": "AGP Terminal 3", "description": "Privater Transfer ins Boutique-Hotel.", "notes": "Fahrer Carlos — Kennzeichen 1234ABC. Willkommenspaket im Auto." },
+    "d1s2": { "title": "Check-in im Hotel Soho Boutique", "location": "Calle Trinidad Grund, Málaga", "description": "Modernes Hotel nahe dem Hafen.", "notes": "Zimmer-Upgrade mit Meerblick bestätigen." },
+    "d1s3": { "title": "Willkommensdinner im El Pimpi", "location": "Calle Granada 49", "description": "Traditionelle Tapas in einer historischen Bodega.", "notes": "Vegetarisches Menü vorbestellt." },
+    "d2s1": { "title": "Fahrt nach Granada", "location": "Autobahn A-92", "description": "Malerische 1h45-Fahrt ins Landesinnere.", "notes": "Kaffeepause in Loja empfohlen." },
+    "d2s2": { "title": "Geführte Alhambra-Tour", "location": "Alhambra Palast", "description": "Eintritt ohne Anstehen mit lokaler Historikerin.", "notes": "Tickets per E-Mail; Treffpunkt mit Marta am Justizportal 09:50." },
+    "d2s3": { "title": "Mittagessen mit Aussicht", "location": "Mirador de Morayma", "description": "Carmen-Restaurant mit Alhambra-Blick.", "notes": "" },
+    "d3s1": { "title": "Mezquita-Catedral", "location": "Córdoba", "description": "Besuch der ikonischen Moschee-Kathedrale.", "notes": "Ruhige Stunden 10–11." },
+    "d3s2": { "title": "Spaziergang durchs jüdische Viertel", "location": "Judería", "description": "Weiß getünchte Gassen und Patios.", "notes": "" },
+    "d3s3": { "title": "Boutique-Hotel Balcón de Córdoba", "location": "Calle Encarnación", "description": "Verstecktes Palais aus dem 17. Jh.", "notes": "" },
+    "d4s1": { "title": "Zug nach Sevilla", "location": "AVE Hochgeschwindigkeit", "description": "45-minütige komfortable Fahrt.", "notes": "Plätze 12A & 12B." },
+    "d4s2": { "title": "Real Alcázar Besuch", "location": "Sevilla", "description": "Königliche Palastgärten.", "notes": "" },
+    "d4s3": { "title": "Flamenco-Show & Dinner", "location": "Tablao El Arenal", "description": "Authentischer Flamenco-Abend.", "notes": "Tisch in der ersten Reihe reserviert." },
+    "d5s1": { "title": "Fahrt nach Cádiz", "location": "AP-4 Mautstraße", "description": "Auszeit an der Atlantikküste.", "notes": "" },
+    "d5s2": { "title": "Altstadtbummel & Fischlunch", "location": "Plaza de las Flores", "description": "Frisch gebratener Fisch in der Freiduría Las Flores.", "notes": "" },
+    "d5s3": { "title": "Abschiedstransfer", "location": "Flughafen SVQ", "description": "Transfer für den Abendflug.", "notes": "Flug IB3215 — 19:40." }
+  },
+  "customer": {
+    "welcome": "Willkommen, {{name}}",
+    "intro": "Hier ist ein kleiner Vorgeschmack auf deine kommende Reise. Wir hoffen, sie inspiriert dich."
+  },
+  "guide": {
+    "title": "Internes Reiseleiter-Briefing",
+    "intro": "Operative Notizen, Kontakte und vertrauliche Hinweise."
+  },
+  "actions": {
+    "back": "Zurück",
+    "share": "Teilen",
+    "print": "Drucken",
+    "download": "PDF herunterladen",
+    "openInMaps": "In Karten öffnen",
+    "addNote": "Notiz hinzufügen",
+    "nextStop": "Nächster Stopp",
+    "prevStop": "Vorheriger Stopp"
+  }
+}

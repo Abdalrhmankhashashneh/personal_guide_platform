@@ -1,0 +1,210 @@
+{
+  "app": {
+    "name": "Personal Guide",
+    "tagline": "Your travel companion"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "itineraries": "Itineraries",
+    "customers": "Customers",
+    "guides": "Guides",
+    "settings": "Settings"
+  },
+  "topbar": {
+    "search": "Search trips, places, guests…",
+    "language": "Language",
+    "theme": {
+      "light": "Light mode",
+      "dark": "Dark mode"
+    },
+    "profile": "Profile"
+  },
+  "landing": {
+    "nav": {
+      "label": "Main navigation",
+      "home": "Home",
+      "trips": "Trips",
+      "about": "About"
+    },
+    "eyebrow": "Private trips by one guide",
+    "title": "Personal travel plans, guided with a human touch",
+    "subtitle": "Explore curated personal trips from an independent guide. Each itinerary is prepared for small groups and guests who want thoughtful routes, local context, and a clear day-by-day plan.",
+    "actions": {
+      "viewTrips": "View available trips",
+      "meetGuide": "Meet the guide"
+    },
+    "guide": {
+      "eyebrow": "Your personal guide",
+      "title": "One guide, a focused collection of trips",
+      "body": "This site presents a single guide's available private itineraries. Browse the trips, open the route details, and see what each journey feels like before choosing the experience that fits you."
+    },
+    "stats": {
+      "trips": {
+        "value": "4",
+        "label": "Available trips"
+      },
+      "languages": {
+        "value": "3",
+        "label": "Languages"
+      },
+      "style": {
+        "value": "Private",
+        "label": "Guide style"
+      }
+    },
+    "trips": {
+      "eyebrow": "Featured trips",
+      "title": "Start with a route that already has a rhythm",
+      "all": "See all trips"
+    }
+  },
+  "about": {
+    "eyebrow": "About the guide",
+    "title": "Travel planning shaped by one guide's eye",
+    "subtitle": "Personal Guide is built around a single independent guide who designs private trips with clear routes, considered pacing, and local context.",
+    "contact": "Contact the guide",
+    "story": {
+      "eyebrow": "How it works",
+      "title": "Small-scale trips, prepared with attention",
+      "p1": "Each itinerary starts as a route the guide would be proud to walk through with a guest: not too rushed, not too generic, and always clear about what happens next.",
+      "p2": "The available trips are presented here so guests can browse before booking, understand the rhythm of each journey, and open the details page whenever they want the full day-by-day view."
+    },
+    "values": {
+      "eyebrow": "Guiding style",
+      "title": "What makes the experience personal",
+      "local": {
+        "title": "Local context",
+        "body": "Stops are chosen for meaning, timing, and how they fit into the wider story of the place."
+      },
+      "pace": {
+        "title": "Comfortable pacing",
+        "body": "The routes leave room to arrive, look around, ask questions, and enjoy the trip without feeling rushed."
+      },
+      "clear": {
+        "title": "Clear communication",
+        "body": "Guests can preview routes, maps, times, and notes before stepping into the journey."
+      }
+    },
+    "cta": {
+      "eyebrow": "Available trips",
+      "title": "Browse the guide's current private itineraries",
+      "body": "Open any trip to view the itinerary details page and explore the journey structure."
+    }
+  },
+  "itinerary": {
+    "title": "Andalusian Discovery — 5 Days",
+    "subtitle": "A curated journey across southern Spain",
+    "client": "Guest",
+    "guide": "Lead Guide",
+    "duration": "Duration",
+    "days": "{{count}} days",
+    "viewMode": "View mode",
+    "modes": {
+      "road": "Road",
+      "normal": "Normal",
+      "timeline": "Normal Timeline View",
+      "customer": "Customer Preview",
+      "guide": "Internal Guide View"
+    },
+    "labels": {
+      "day": "Day",
+      "time": "Time",
+      "type": "Type",
+      "location": "Location",
+      "description": "Description",
+      "notes": "Internal notes",
+      "scrollToExplore": "Scroll to explore the journey"
+    },
+    "sign": {
+      "dayStart": "Day {{day}} · Start",
+      "dayEnd": "Day {{day}} · End",
+      "journeyStart": "Journey Begins",
+      "journeyEnd": "Journey Complete",
+      "nextUp": "Next up",
+      "milesAhead": "{{count}} stops ahead"
+    },
+    "types": {
+      "place": "Place",
+      "hotel": "Hotel",
+      "restaurant": "Restaurant",
+      "transport": "Transport",
+      "activity": "Activity",
+      "note": "Note"
+    }
+  },
+  "itineraries": {
+    "available": {
+      "eyebrow": "Available itineraries",
+      "title": "Choose your itinerary",
+      "subtitle": "Open a trip to see the full day-by-day route, stops, maps, and travel notes.",
+      "open": "View itinerary",
+      "back": "Back to itineraries",
+      "stops": "Stops",
+      "status": {
+        "ready": "Ready to view"
+      },
+      "cards": {
+        "andalusia": {
+          "destination": "Southern Spain"
+        },
+        "levant": {
+          "title": "Levant Heritage Escape — 4 Days",
+          "subtitle": "Historic towns, food markets, desert light, and slow coastal evenings.",
+          "destination": "Jordan & the Levant"
+        },
+        "tuscany": {
+          "title": "Tuscan Countryside — 6 Days",
+          "subtitle": "Vineyards, hill towns, cooking workshops, and relaxed scenic drives.",
+          "destination": "Central Italy"
+        },
+        "japan": {
+          "title": "Japan Golden Route — 7 Days",
+          "subtitle": "A balanced journey through temples, trains, gardens, and city nights.",
+          "destination": "Tokyo, Kyoto & Osaka"
+        }
+      }
+    }
+  },
+  "days": {
+    "1": { "title": "Arrival in Málaga", "subtitle": "Coastal welcome" },
+    "2": { "title": "Granada & the Alhambra", "subtitle": "Moorish jewel" },
+    "3": { "title": "Córdoba's Old Town", "subtitle": "Patios and history" },
+    "4": { "title": "Seville Flamenco Night", "subtitle": "Soul of Andalusia" },
+    "5": { "title": "Farewell in Cádiz", "subtitle": "Atlantic horizons" }
+  },
+  "stops": {
+    "d1s1": { "title": "Pickup at Málaga Airport", "location": "AGP Terminal 3", "description": "Private transfer to the boutique hotel.", "notes": "Driver Carlos — plate 1234ABC. Welcome pack inside." },
+    "d1s2": { "title": "Check-in at Hotel Soho Boutique", "location": "Calle Trinidad Grund, Málaga", "description": "Modern hotel near the port.", "notes": "Confirm sea-view room upgrade." },
+    "d1s3": { "title": "Welcome dinner at El Pimpi", "location": "Calle Granada 49", "description": "Traditional tapas in a historic bodega.", "notes": "Vegetarian set-menu pre-arranged." },
+    "d2s1": { "title": "Drive to Granada", "location": "A-92 Highway", "description": "Scenic 1h45 drive inland.", "notes": "Coffee stop suggested at Loja." },
+    "d2s2": { "title": "Alhambra guided tour", "location": "Alhambra Palace", "description": "Skip-the-line entry with local historian.", "notes": "Tickets emailed; meet Marta at Justice Gate 09:50." },
+    "d2s3": { "title": "Lunch with a view", "location": "Mirador de Morayma", "description": "Carmen restaurant overlooking Alhambra.", "notes": "" },
+    "d3s1": { "title": "Mezquita-Catedral", "location": "Córdoba", "description": "Iconic mosque-cathedral visit.", "notes": "Quiet hours 10–11." },
+    "d3s2": { "title": "Stroll the Jewish Quarter", "location": "Judería", "description": "Whitewashed streets and patios.", "notes": "" },
+    "d3s3": { "title": "Boutique stay at Balcón de Córdoba", "location": "Calle Encarnación", "description": "Hidden 17th-century palace.", "notes": "" },
+    "d4s1": { "title": "Train to Seville", "location": "AVE high-speed", "description": "45 min comfort ride.", "notes": "Seats 12A & 12B." },
+    "d4s2": { "title": "Real Alcázar visit", "location": "Seville", "description": "Royal palace gardens.", "notes": "" },
+    "d4s3": { "title": "Flamenco show & dinner", "location": "Tablao El Arenal", "description": "Authentic flamenco evening.", "notes": "Front-row table reserved." },
+    "d5s1": { "title": "Drive to Cádiz", "location": "AP-4 toll road", "description": "Atlantic coast escape.", "notes": "" },
+    "d5s2": { "title": "Old town walk & seafood lunch", "location": "Plaza de las Flores", "description": "Fresh fried fish at Freiduría Las Flores.", "notes": "" },
+    "d5s3": { "title": "Farewell transfer", "location": "SVQ Airport", "description": "Drop-off for evening flight.", "notes": "Flight IB3215 — 19:40." }
+  },
+  "customer": {
+    "welcome": "Welcome, {{name}}",
+    "intro": "Here's a sneak peek at your upcoming journey. We hope it sparks your imagination."
+  },
+  "guide": {
+    "title": "Internal Guide Briefing",
+    "intro": "Operational notes, contacts and confidential reminders."
+  },
+  "actions": {
+    "back": "Back",
+    "share": "Share",
+    "print": "Print",
+    "download": "Download PDF",
+    "openInMaps": "Open in Maps",
+    "addNote": "Add note",
+    "nextStop": "Next stop",
+    "prevStop": "Previous stop"
+  }
+}

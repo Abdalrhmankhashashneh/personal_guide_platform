@@ -1,0 +1,104 @@
+@import 'primeicons/primeicons.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default (light) values; overridden at runtime by ThemeContext via applyTheme().
+   Mirror everything that exists in src/config/theme.js so first paint is consistent.
+
+   Project palette:
+     #DDE8E8  Blue Horizon  · #E0B9B1  Rose  · #B86A5F  Reddish
+     #8A5E77  Grape Harvest · #6A4A5F  Mature Grape
+*/
+:root {
+  --color-bg: #DDE8E8;
+  --color-surface: #ffffff;
+  --color-surface-2: #E0B9B1;
+  --color-border: rgba(106, 74, 95, 0.18);
+  --color-text: #1a1014;
+  --color-text-inverse: #ffffff;
+  --color-muted: #8A5E77;
+  --color-primary: #B86A5F;
+  --color-primary-soft: #E0B9B1;
+  --color-accent: #8A5E77;
+  --color-accent-soft: #E0B9B1;
+  --color-success: #8A5E77;
+  --color-warning: #B86A5F;
+  --color-danger: #B86A5F;
+  --color-sign-start: #8A5E77;
+  --color-sign-end: #B86A5F;
+  --color-sign-journey: #6A4A5F;
+  --color-road: #DDE8E8;
+  --color-road-dark: #1a1014;
+  --color-road-line: #B86A5F;
+  --color-road-edge: #ffffff;
+  --color-car-tire: #1a1014;
+  --color-car-rim: #6A4A5F;
+  --color-car-glass-1: #DDE8E8;
+  --color-car-glass-2: #8A5E77;
+  --color-car-headlight: #ffffff;
+  --color-car-taillight: #B86A5F;
+  --color-type-place: #8A5E77;
+  --color-type-hotel: #6A4A5F;
+  --color-type-restaurant: #B86A5F;
+  --color-type-transport: #6A4A5F;
+  --color-type-activity: #B86A5F;
+  --color-type-note: #8A5E77;
+  --color-overlay-strong: rgba(26, 16, 20, 0.55);
+  --color-overlay-soft: rgba(26, 16, 20, 0.4);
+  --shadow-card: 0 10px 30px -12px rgba(106, 74, 95, 0.35);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', 'Tajawal', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* RTL helpers */
+html[dir='rtl'] body {
+  font-family: 'Tajawal', 'Inter', system-ui, sans-serif;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* Utility: gradient sky for road view background */
+.road-sky {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, color-mix(in oklab, var(--color-primary) 18%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 100% 30%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--color-bg), var(--color-surface-2));
+}
+
+/* Dashed yellow road centerline (animated) */
+.road-stripes {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-road-line) 0 18px,
+    transparent 18px 38px
+  );
+}

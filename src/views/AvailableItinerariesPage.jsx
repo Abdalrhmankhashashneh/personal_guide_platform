@@ -1,10 +1,37 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { availableItineraries } from '../data/mockItinerary';
+import { fetchItineraries, normalizeCard } from '../data/itineraryApi';
 
 export default function AvailableItinerariesPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [itineraries, setItineraries] = useState([]);
+  const [status, setStatus] = useState('loading');
+
+  useEffect(() => {
+    let isMounted = true;
+
+    setStatus('loading');
+    fetchItineraries()
+      .then((data) => {
+        if (!isMounted) return;
+        setItineraries(data);
+        setStatus('success');
+      })
+      .catch(() => {
+        if (!isMounted) return;
+        setStatus('error');
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const availableItineraries = itineraries.map((item) =>
+    normalizeCard(item, i18n.language)
+  );
 
   return (
     <div className="road-sky min-h-[calc(100vh-4rem)]">
@@ -20,6 +47,19 @@ export default function AvailableItinerariesPage() {
           <p className="mt-2 text-muted">{t('itineraries.available.subtitle')}</p>
         </header>
 
+        {status === 'loading' && (
+          <StateMessage icon="pi pi-spin pi-spinner" title="Loading itineraries" />
+        )}
+
+        {status === 'error' && (
+          <StateMessage
+            icon="pi pi-exclamation-triangle"
+            title="Could not load itineraries"
+            body="Make sure the Laravel API is running at http://localhost:8000."
+          />
+        )}
+
+        {status === 'success' && (
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {availableItineraries.map((item, index) => (
             <motion.article
@@ -47,17 +87,17 @@ export default function AvailableItinerariesPage() {
                   <div className="absolute bottom-4 start-4 end-4">
                     <div className="inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-primary shadow-soft">
                       <i className="pi pi-check-circle text-[11px]" />
-                      {t(item.statusKey)}
+                      {item.statusLabel ?? t('itineraries.available.status.ready')}
                     </div>
                     <h2 className="mt-2 text-xl font-bold text-text-inverse">
-                      {t(item.titleKey)}
+                      {item.title}
                     </h2>
-                    <p className="text-sm text-text-inverse/90">{t(item.destinationKey)}</p>
+                    <p className="text-sm text-text-inverse/90">{item.destination}</p>
                   </div>
                 </div>
 
                 <div className="p-5">
-                  <p className="text-sm leading-relaxed text-muted">{t(item.subtitleKey)}</p>
+                  <p className="text-sm leading-relaxed text-muted">{item.subtitle}</p>
 
                   <div className="mt-5 grid grid-cols-3 gap-2 text-sm">
                     <Metric icon="pi pi-calendar" label={t('itinerary.duration')} value={t('itinerary.days', { count: item.days })} />
@@ -81,7 +121,18 @@ export default function AvailableItinerariesPage() {
             </motion.article>
           ))}
         </div>
+        )}
       </div>
+    </div>
+  );
+}
+
+function StateMessage({ icon, title, body = '' }) {
+  return (
+    <div className="rounded-2xl border border-border bg-surface p-6 text-center shadow-card">
+      <i className={`${icon} text-2xl text-primary`} />
+      <div className="mt-3 font-semibold">{title}</div>
+      {body && <p className="mt-1 text-sm text-muted">{body}</p>}
     </div>
   );
 }

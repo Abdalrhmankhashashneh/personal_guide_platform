@@ -1,4 +1,4 @@
-import GuestTopbar from './GuestTopbar.jsx';
+import GuestTopbar from './GuestTopbar';
 
 export default function GuestLayout({ children }) {
   return (

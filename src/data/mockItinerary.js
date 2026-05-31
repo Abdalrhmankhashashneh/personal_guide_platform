@@ -139,7 +139,7 @@ export const allStops = itinerary.flatMap((day) =>
 export const TYPE_ICON = {
   place: 'pi pi-map-marker',
   hotel: 'pi pi-building',
-  restaurant: 'pi pi-utensils',
+  restaurant: 'pi pi-shop',
   transport: 'pi pi-car',
   activity: 'pi pi-star',
   note: 'pi pi-info-circle',

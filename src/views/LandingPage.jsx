@@ -1,20 +1,49 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { availableItineraries } from '../data/mockItinerary';
-
-const heroImage =
-  'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=75';
+import { fetchItineraries, fetchPageContent, normalizeCard } from '../data/itineraryApi';
+import { localized, mergePageContent } from '../data/pageContentDefaults';
 
 export default function LandingPage() {
-  const { t } = useTranslation();
-  const featuredTrips = availableItineraries.slice(0, 3);
+  const { i18n } = useTranslation();
+  const [itineraries, setItineraries] = useState([]);
+  const [pageContent, setPageContent] = useState(() => mergePageContent('landing', null));
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetchPageContent('landing')
+      .then((data) => {
+        if (isMounted) setPageContent(mergePageContent('landing', data.content));
+      })
+      .catch(() => {
+        if (isMounted) setPageContent(mergePageContent('landing', null));
+      });
+
+    fetchItineraries()
+      .then((data) => {
+        if (isMounted) setItineraries(data);
+      })
+      .catch(() => {
+        if (isMounted) setItineraries([]);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const featuredTrips = itineraries
+    .map((trip) => normalizeCard(trip, i18n.language))
+    .slice(0, pageContent.featuredTrips.count);
+  const copy = (value) => localized(value, i18n.language);
 
   return (
     <div className="bg-bg text-text">
       <section className="relative min-h-[calc(100vh-4rem)] overflow-hidden">
         <img
-          src={heroImage}
+          src={pageContent.hero.image}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -36,20 +65,20 @@ export default function LandingPage() {
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider backdrop-blur">
               <i className="pi pi-compass" />
-              {t('landing.eyebrow')}
+              {copy(pageContent.hero.eyebrow)}
             </div>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
-              {t('landing.title')}
+              {copy(pageContent.hero.title)}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
-              {t('landing.subtitle')}
+              {copy(pageContent.hero.subtitle)}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/itineraries"
                 className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-text-inverse shadow-card transition hover:bg-accent"
               >
-                {t('landing.actions.viewTrips')}
+                {copy(pageContent.hero.primaryCta)}
                 <i className="pi pi-arrow-right rtl:hidden text-xs" />
                 <i className="pi pi-arrow-left hidden rtl:inline text-xs" />
               </Link>
@@ -57,7 +86,7 @@ export default function LandingPage() {
                 href="#guide"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-black/20 px-5 py-3 text-sm font-semibold text-text-inverse backdrop-blur transition hover:bg-black/35"
               >
-                {t('landing.actions.meetGuide')}
+                {copy(pageContent.hero.secondaryCta)}
                 <i className="pi pi-user text-xs" />
               </a>
             </div>
@@ -69,22 +98,22 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-16">
           <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
             <img
-              src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=75"
+              src={pageContent.guide.image}
               alt=""
               className="h-full min-h-[320px] w-full object-cover"
             />
           </div>
           <div className="flex flex-col justify-center">
             <div className="text-xs font-semibold uppercase tracking-wider text-primary">
-              {t('landing.guide.eyebrow')}
+              {copy(pageContent.guide.eyebrow)}
             </div>
-            <h2 className="mt-3 text-3xl font-bold md:text-4xl">{t('landing.guide.title')}</h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-muted">{t('landing.guide.body')}</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">{copy(pageContent.guide.title)}</h2>
+            <p className="mt-4 max-w-2xl leading-relaxed text-muted">{copy(pageContent.guide.body)}</p>
 
             <div className="mt-7 grid gap-3 sm:grid-cols-3">
-              <Stat icon="pi pi-map-marker" value={t('landing.stats.trips.value')} label={t('landing.stats.trips.label')} />
-              <Stat icon="pi pi-language" value={t('landing.stats.languages.value')} label={t('landing.stats.languages.label')} />
-              <Stat icon="pi pi-star" value={t('landing.stats.style.value')} label={t('landing.stats.style.label')} />
+              {pageContent.stats.map((stat, index) => (
+                <Stat key={index} icon={stat.icon} value={copy(stat.value)} label={copy(stat.label)} />
+              ))}
             </div>
           </div>
         </div>
@@ -95,15 +124,15 @@ export default function LandingPage() {
           <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="text-xs font-semibold uppercase tracking-wider text-primary">
-                {t('landing.trips.eyebrow')}
+                {copy(pageContent.featuredTrips.eyebrow)}
               </div>
-              <h2 className="mt-2 text-3xl font-bold">{t('landing.trips.title')}</h2>
+              <h2 className="mt-2 text-3xl font-bold">{copy(pageContent.featuredTrips.title)}</h2>
             </div>
             <Link
               to="/itineraries"
               className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:text-accent"
             >
-              {t('landing.trips.all')}
+              {copy(pageContent.featuredTrips.linkLabel)}
               <i className="pi pi-arrow-right rtl:hidden text-xs" />
               <i className="pi pi-arrow-left hidden rtl:inline text-xs" />
             </Link>
@@ -125,10 +154,10 @@ export default function LandingPage() {
                 </div>
                 <div className="p-4">
                   <div className="text-xs font-semibold uppercase tracking-wider text-primary">
-                    {t(trip.destinationKey)}
+                    {trip.destination}
                   </div>
-                  <h3 className="mt-1 text-lg font-bold">{t(trip.titleKey)}</h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-muted">{t(trip.subtitleKey)}</p>
+                  <h3 className="mt-1 text-lg font-bold">{trip.title}</h3>
+                  <p className="mt-2 line-clamp-2 text-sm text-muted">{trip.subtitle}</p>
                 </div>
               </Link>
             ))}

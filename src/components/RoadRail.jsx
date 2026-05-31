@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useSpring, useTransform } from 'framer-motion';
-import CarSvg from './CarSvg.jsx';
-import { TYPE_COLOR, TYPE_ICON } from '../data/mockItinerary';
+import CarSvg from './CarSvg';
+import { TYPE_COLOR, TYPE_ICON } from '../data/itineraryPresentation';
 
 /**
  * Sticky vertical road rail.

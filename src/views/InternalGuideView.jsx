@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { itinerary, itineraryMeta, TYPE_ICON, TYPE_COLOR } from '../data/mockItinerary';
-import DayNavigator from '../components/DayNavigator.jsx';
+import DayNavigator from '../components/DayNavigator';
 
 export default function InternalGuideView() {
   const { t } = useTranslation();

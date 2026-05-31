@@ -23,7 +23,7 @@ export default function RoadSign({
   variant = 'start',
   eyebrow,
   title,
-  subtitle,
+  subtitle = '',
   icon,
   size = 'md',
 }) {

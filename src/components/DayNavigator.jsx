@@ -100,7 +100,7 @@ export default function DayNavigator({ days, idPrefix = 'day' }) {
                     isActive ? 'text-text-inverse/90' : 'text-muted',
                   ].join(' ')}
                 >
-                  · {t(day.titleKey)}
+                  · {day.title ?? t(day.titleKey)}
                 </span>
               </button>
             );

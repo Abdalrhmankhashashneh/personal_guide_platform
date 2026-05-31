@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { itinerary, allStops, TYPE_ICON, TYPE_COLOR } from '../data/mockItinerary';
-import DayNavigator from '../components/DayNavigator.jsx';
-import RoadRail from '../components/RoadRail.jsx';
-import CarSvg from '../components/CarSvg.jsx';
-import RoadSign from '../components/RoadSign.jsx';
+import { TYPE_ICON, TYPE_COLOR } from '../data/itineraryPresentation';
+import DayNavigator from '../components/DayNavigator';
+import RoadRail from '../components/RoadRail';
+import CarSvg from '../components/CarSvg';
+import RoadSign from '../components/RoadSign';
 
 /**
  * RoadItineraryView — signature feature (revamp).
@@ -23,12 +23,13 @@ import RoadSign from '../components/RoadSign.jsx';
  *   - the dot pulsing + enlarging,
  *   - the mini-rail (mobile) scrolling its active dot into view.
  */
-export default function RoadItineraryView() {
+export default function RoadItineraryView({ itinerary }) {
   const { t } = useTranslation();
   const [activeIndex, setActiveIndex] = useState(0);
   const panelRefs = useRef([]); // map from index -> DOM element
 
-  const stops = useMemo(() => allStops, []);
+  const days = itinerary.days ?? [];
+  const stops = useMemo(() => itinerary.allStops ?? [], [itinerary]);
 
   // Smooth-scroll helper used by both rails.
   const scrollToStop = (stopId) => {
@@ -62,7 +63,7 @@ export default function RoadItineraryView() {
 
   return (
     <div className="road-sky">
-      <DayNavigator days={itinerary} idPrefix="road-day" />
+      <DayNavigator days={days} idPrefix="road-day" />
 
       {/* Mobile: sticky horizontal mini-rail */}
       <MiniRail
@@ -78,8 +79,8 @@ export default function RoadItineraryView() {
             <i className="pi pi-compass" />
             {t('itinerary.modes.road')}
           </div>
-          <h1 className="mt-4 text-3xl font-bold md:text-4xl">{t('itinerary.title')}</h1>
-          <p className="mt-2 text-muted">{t('itinerary.subtitle')}</p>
+          <h1 className="mt-4 text-3xl font-bold md:text-4xl">{itinerary.title}</h1>
+          <p className="mt-2 text-muted">{itinerary.subtitle}</p>
           <div className="mt-4 inline-flex items-center gap-2 text-xs text-muted">
             <i className="pi pi-arrow-down animate-bounce" />
             {t('itinerary.labels.scrollToExplore')}
@@ -106,12 +107,18 @@ export default function RoadItineraryView() {
               variant="journey"
               size="lg"
               eyebrow={t('itinerary.sign.journeyStart')}
-              title={t('itinerary.title')}
-              subtitle={t('itinerary.subtitle')}
+              title={itinerary.title}
+              subtitle={itinerary.subtitle}
               icon="pi pi-compass"
             />
 
-            {itinerary.map((day, di) => (
+            {days.length === 0 && (
+              <div className="rounded-2xl border border-border bg-surface p-6 text-center text-muted shadow-card">
+                This itinerary does not have day-by-day stops yet.
+              </div>
+            )}
+
+            {days.map((day, di) => (
               <DaySection
                 key={day.day}
                 day={day}
@@ -119,7 +126,7 @@ export default function RoadItineraryView() {
                 stops={stops}
                 activeIndex={activeIndex}
                 panelRefs={panelRefs}
-                isLastDay={di === itinerary.length - 1}
+                isLastDay={di === days.length - 1}
               />
             ))}
 
@@ -150,8 +157,8 @@ function DaySection({ day, t, stops, activeIndex, panelRefs, isLastDay }) {
         <RoadSign
           variant="start"
           eyebrow={t('itinerary.sign.dayStart', { day: day.day })}
-          title={t(day.titleKey)}
-          subtitle={t(day.subtitleKey)}
+          title={day.title}
+          subtitle={day.subtitle}
           icon="pi pi-flag-fill"
         />
       </div>
@@ -179,7 +186,7 @@ function DaySection({ day, t, stops, activeIndex, panelRefs, isLastDay }) {
           <RoadSign
             variant="end"
             eyebrow={t('itinerary.sign.dayEnd', { day: day.day })}
-            title={t(day.titleKey)}
+            title={day.title}
             icon="pi pi-stop-circle"
           />
         </div>
@@ -288,20 +295,20 @@ function StopPanel({ stop, t, idx, isActive, registerRef }) {
         />
         <div className="ps-3">
           <h3 className="text-xl font-bold leading-snug md:text-2xl">
-            {t(`stops.${stop.id}.title`)}
+            {stop.title}
           </h3>
           <div className="mt-1.5 flex items-center gap-1.5 text-sm text-muted">
             <i className="pi pi-map-marker text-xs" style={{ color }} />
-            <span>{t(`stops.${stop.id}.location`)}</span>
+            <span>{stop.location}</span>
           </div>
           <p className="mt-4 text-[15px] leading-relaxed text-text">
-            {t(`stops.${stop.id}.description`)}
+            {stop.description}
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                t(`stops.${stop.id}.location`)
+                stop.location
               )}`}
               target="_blank"
               rel="noopener noreferrer"

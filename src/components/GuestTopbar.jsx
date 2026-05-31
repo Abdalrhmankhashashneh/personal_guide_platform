@@ -1,18 +1,30 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import LanguageSwitcher from './LanguageSwitcher.jsx';
-import ThemeToggle from './ThemeToggle.jsx';
+import { useAuth } from '../context/AuthContext';
+import LanguageSwitcher from './LanguageSwitcher';
+import ThemeToggle from './ThemeToggle';
 
-const navItems = [
+const publicNavItems = [
   { to: '/', labelKey: 'landing.nav.home', icon: 'pi pi-home', end: true },
   { to: '/itineraries', labelKey: 'landing.nav.trips', icon: 'pi pi-map' },
   { to: '/about', labelKey: 'landing.nav.about', icon: 'pi pi-user' },
 ];
 
+const adminNavItems = [
+  { to: '/admin', labelKey: 'landing.nav.admin', icon: 'pi pi-shield', end: true },
+  { to: '/admin/itineraries', labelKey: 'landing.nav.manage', icon: 'pi pi-list' },
+  { to: '/admin/pages', labelKey: 'landing.nav.pages', icon: 'pi pi-file-edit' },
+  { to: '/admin/itineraries/new', labelKey: 'landing.nav.builder', icon: 'pi pi-pencil' },
+];
+
 export default function GuestTopbar() {
   const { t } = useTranslation();
+  const { isAuthenticated, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navItems = isAuthenticated
+    ? [...publicNavItems, ...adminNavItems]
+    : [...publicNavItems, { to: '/login', labelKey: 'landing.nav.login', icon: 'pi pi-sign-in' }];
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -53,6 +65,16 @@ export default function GuestTopbar() {
         <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher />
           <ThemeToggle />
+          {isAuthenticated && (
+            <button
+              type="button"
+              onClick={logout}
+              className="hidden h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-muted transition hover:bg-surface-2 hover:text-text sm:inline-flex"
+            >
+              <i className="pi pi-sign-out text-xs" />
+              {t('landing.nav.logout')}
+            </button>
+          )}
           <button
             type="button"
             className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-surface text-text transition hover:bg-surface-2 md:hidden"

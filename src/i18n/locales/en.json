@@ -24,7 +24,13 @@
       "label": "Main navigation",
       "home": "Home",
       "trips": "Trips",
-      "about": "About"
+      "builder": "Builder",
+      "about": "About",
+      "login": "Login",
+      "admin": "Admin",
+      "manage": "Manage",
+      "pages": "Pages",
+      "logout": "Logout"
     },
     "eyebrow": "Private trips by one guide",
     "title": "Personal travel plans, guided with a human touch",
@@ -162,6 +168,140 @@
           "subtitle": "A balanced journey through temples, trains, gardens, and city nights.",
           "destination": "Tokyo, Kyoto & Osaka"
         }
+      }
+    }
+  },
+  "builder": {
+    "eyebrow": "Itinerary Builder",
+    "title": "Build an itinerary day by day",
+    "subtitle": "Draft the main trip details first, then shape each day with timed stops.",
+    "steps": {
+      "details": "Details",
+      "day": "Day {{day}}"
+    },
+    "fields": {
+      "title": "Title",
+      "destination": "Destination",
+      "description": "Description",
+      "clientName": "Client name",
+      "guideName": "Guide name",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "heroImage": "Hero image URL",
+      "status": "Status",
+      "dayCount": "Day count",
+      "dayTitle": "Day title",
+      "daySubtitle": "Day subtitle",
+      "time": "Time",
+      "type": "Type",
+      "image": "Image",
+      "imageUrl": "Image URL",
+      "location": "Location"
+    },
+    "image": {
+      "url": "Image URL",
+      "upload": "Upload",
+      "current": "Current image",
+      "remove": "Remove image",
+      "urlPlaceholder": "Paste an image URL",
+      "dropTitle": "Drop an image here",
+      "dropHint": "JPG, PNG, or WebP up to 5MB",
+      "browse": "Browse image",
+      "uploading": "Uploading...",
+      "uploaded": "Image uploaded.",
+      "error": "Could not upload image."
+    },
+    "status": {
+      "ready": "Ready",
+      "draft": "Draft",
+      "archived": "Archived"
+    },
+    "actions": {
+      "back": "Back",
+      "next": "Next",
+      "addDay": "Add day",
+      "removeDay": "Remove day",
+      "addStop": "Add stop",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "removeStop": "Remove stop"
+    },
+    "stops": {
+      "title": "Stops",
+      "stop": "Stop {{stop}}",
+      "untitled": "Untitled stop",
+      "empty": "No stops yet. Add the first stop for this day."
+    },
+    "editor": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "bulletedList": "Bulleted list",
+      "numberedList": "Numbered list",
+      "link": "Link",
+      "clearFormatting": "Clear formatting",
+      "linkPrompt": "Enter link URL"
+    },
+    "summary": {
+      "untitled": "Untitled itinerary",
+      "localDraft": "Local draft only",
+      "days": "Days",
+      "stops": "Stops",
+      "step": "Step",
+      "completionHints": "Completion hints",
+      "complete": "Draft has the core details.",
+      "dayStructure": "Day structure",
+      "untitledDay": "Untitled",
+      "stopsCount": "{{count}} stops"
+    },
+    "hints": {
+      "title": "Add an English itinerary title.",
+      "destination": "Add an English destination.",
+      "client": "Add the guest or client name.",
+      "guide": "Add the lead guide name.",
+      "dates": "Choose start and end dates.",
+      "stops": "Every day should include at least one stop."
+    }
+  },
+  "login": {
+    "eyebrow": "Guide workspace",
+    "title": "Sign in to manage itineraries and guest journeys",
+    "subtitle": "Access the builder, review itinerary drafts, and prepare polished day-by-day routes for travelers.",
+    "cardTitle": "Welcome back",
+    "cardSubtitle": "Use your guide account to continue.",
+    "demoNotice": "Login is UI-only for now. Backend authentication can be connected next.",
+    "fields": {
+      "email": "Email address",
+      "password": "Password",
+      "remember": "Remember me"
+    },
+    "placeholders": {
+      "email": "guide@example.com",
+      "password": "Enter your password"
+    },
+    "actions": {
+      "submit": "Sign in",
+      "signingIn": "Signing in...",
+      "forgot": "Forgot password?",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "footerText": "Need to draft a trip?",
+    "footerLink": "Open the builder",
+    "errors": {
+      "invalid": "Invalid admin credentials."
+    },
+    "stats": {
+      "itineraries": {
+        "value": "4",
+        "label": "Sample trips"
+      },
+      "builder": {
+        "value": "3",
+        "label": "Languages"
+      },
+      "languages": {
+        "value": "UI",
+        "label": "Ready for auth"
       }
     }
   },

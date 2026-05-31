@@ -24,7 +24,13 @@
       "label": "Hauptnavigation",
       "home": "Start",
       "trips": "Reisen",
-      "about": "Über uns"
+      "builder": "Builder",
+      "about": "Über uns",
+      "login": "Login",
+      "admin": "Admin",
+      "manage": "Verwalten",
+      "pages": "Seiten",
+      "logout": "Logout"
     },
     "eyebrow": "Private Reisen von einem Guide",
     "title": "Persönliche Reisepläne mit echter Begleitung",
@@ -162,6 +168,140 @@
           "subtitle": "Eine ausgewogene Reise durch Tempel, Züge, Gärten und Stadtnächte.",
           "destination": "Tokio, Kyoto & Osaka"
         }
+      }
+    }
+  },
+  "builder": {
+    "eyebrow": "Reiseplan-Builder",
+    "title": "Erstelle einen Reiseplan Tag für Tag",
+    "subtitle": "Erfasse zuerst die wichtigsten Reisedaten und gestalte dann jeden Tag mit zeitlich geplanten Stopps.",
+    "steps": {
+      "details": "Details",
+      "day": "Tag {{day}}"
+    },
+    "fields": {
+      "title": "Titel",
+      "destination": "Reiseziel",
+      "description": "Beschreibung",
+      "clientName": "Kundenname",
+      "guideName": "Guide-Name",
+      "startDate": "Startdatum",
+      "endDate": "Enddatum",
+      "heroImage": "URL des Titelbilds",
+      "status": "Status",
+      "dayCount": "Anzahl der Tage",
+      "dayTitle": "Tagestitel",
+      "daySubtitle": "Kurzbeschreibung des Tages",
+      "time": "Uhrzeit",
+      "type": "Typ",
+      "image": "Bild",
+      "imageUrl": "Bild-URL",
+      "location": "Ort"
+    },
+    "image": {
+      "url": "Bild-URL",
+      "upload": "Hochladen",
+      "current": "Aktuelles Bild",
+      "remove": "Bild entfernen",
+      "urlPlaceholder": "Bild-URL einfügen",
+      "dropTitle": "Bild hier ablegen",
+      "dropHint": "JPG, PNG oder WebP bis 5MB",
+      "browse": "Bild auswählen",
+      "uploading": "Wird hochgeladen...",
+      "uploaded": "Bild hochgeladen.",
+      "error": "Bild konnte nicht hochgeladen werden."
+    },
+    "status": {
+      "ready": "Bereit",
+      "draft": "Entwurf",
+      "archived": "Archiviert"
+    },
+    "actions": {
+      "back": "Zurück",
+      "next": "Weiter",
+      "addDay": "Tag hinzufügen",
+      "removeDay": "Tag entfernen",
+      "addStop": "Stopp hinzufügen",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "removeStop": "Stopp entfernen"
+    },
+    "stops": {
+      "title": "Stopps",
+      "stop": "Stopp {{stop}}",
+      "untitled": "Unbenannter Stopp",
+      "empty": "Noch keine Stopps. Füge den ersten Stopp für diesen Tag hinzu."
+    },
+    "editor": {
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "bulletedList": "Aufzählung",
+      "numberedList": "Nummerierte Liste",
+      "link": "Link",
+      "clearFormatting": "Formatierung entfernen",
+      "linkPrompt": "Link-URL eingeben"
+    },
+    "summary": {
+      "untitled": "Unbenannter Reiseplan",
+      "localDraft": "Nur lokaler Entwurf",
+      "days": "Tage",
+      "stops": "Stopps",
+      "step": "Schritt",
+      "completionHints": "Hinweise zur Fertigstellung",
+      "complete": "Der Entwurf enthält die wichtigsten Details.",
+      "dayStructure": "Tagesstruktur",
+      "untitledDay": "Unbenannt",
+      "stopsCount": "{{count}} Stopps"
+    },
+    "hints": {
+      "title": "Füge einen englischen Reiseplantitel hinzu.",
+      "destination": "Füge ein englisches Reiseziel hinzu.",
+      "client": "Füge den Namen des Gasts oder Kunden hinzu.",
+      "guide": "Füge den Namen des Hauptguides hinzu.",
+      "dates": "Wähle Start- und Enddatum.",
+      "stops": "Jeder Tag sollte mindestens einen Stopp enthalten."
+    }
+  },
+  "login": {
+    "eyebrow": "Guide-Arbeitsbereich",
+    "title": "Melde dich an, um Reisepläne und Gästereisen zu verwalten",
+    "subtitle": "Öffne den Builder, prüfe Entwürfe und bereite klare Tagesrouten für Reisende vor.",
+    "cardTitle": "Willkommen zurück",
+    "cardSubtitle": "Nutze dein Guide-Konto, um fortzufahren.",
+    "demoNotice": "Der Login ist aktuell nur UI. Die Backend-Authentifizierung kann als Nächstes verbunden werden.",
+    "fields": {
+      "email": "E-Mail-Adresse",
+      "password": "Passwort",
+      "remember": "Angemeldet bleiben"
+    },
+    "placeholders": {
+      "email": "guide@example.com",
+      "password": "Passwort eingeben"
+    },
+    "actions": {
+      "submit": "Anmelden",
+      "signingIn": "Anmeldung...",
+      "forgot": "Passwort vergessen?",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen"
+    },
+    "footerText": "Möchtest du eine Reise entwerfen?",
+    "footerLink": "Builder öffnen",
+    "errors": {
+      "invalid": "Ungültige Admin-Zugangsdaten."
+    },
+    "stats": {
+      "itineraries": {
+        "value": "4",
+        "label": "Beispielreisen"
+      },
+      "builder": {
+        "value": "3",
+        "label": "Sprachen"
+      },
+      "languages": {
+        "value": "UI",
+        "label": "Bereit für Auth"
       }
     }
   },
